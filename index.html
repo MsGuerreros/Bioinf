@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>III Seminario de Bioinformática 2025</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0B1120; /* Fondo principal oscuro */
+            color: #E0E0E0;
+        }
+        .hero-bg {
+            background-color: #0B1120;
+            background-image: 
+                radial-gradient(at 20% 20%, hsla(180, 70%, 50%, 0.15) 0px, transparent 50%),
+                radial-gradient(at 80% 30%, hsla(190, 80%, 40%, 0.1) 0px, transparent 50%),
+                radial-gradient(at 10% 90%, hsla(170, 75%, 45%, 0.15) 0px, transparent 50%),
+                radial-gradient(at 70% 80%, hsla(200, 80%, 50%, 0.1) 0px, transparent 50%);
+            position: relative;
+        }
+        .bg-grid-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.1;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cg fill-rule='evenodd'%3E%3Cg fill='%2300FFFF' fill-opacity='0.4'%3E%3Cpath opacity='1' d='M6 10a4 4 0 0 1 4-4h80a4 4 0 0 1 4 4v80a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4V10zm4 0v80h80V10H10z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            animation: pulseGrid 15s ease-in-out infinite;
+        }
+        @keyframes pulseGrid {
+            0% { opacity: 0.1; }
+            50% { opacity: 0.03; }
+            100% { opacity: 0.1; }
+        }
+        .text-glow {
+            text-shadow: 0 0 8px rgba(22, 163, 163, 0.7); /* Sombra de texto cyan */
+        }
+        .card-item {
+            background-color: rgba(15, 23, 42, 0.6); /* slate-900 con transparencia */
+            backdrop-filter: blur(10px);
+            border: 1px solid #1e293b; /* slate-700 */
+            transition: all 0.3s ease;
+        }
+        .card-item:hover {
+            transform: translateY(-4px);
+            border-color: #06b6d4; /* cyan-500 */
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        .time-badge {
+            background-color: #0e7490; /* cyan-700 */
+            color: #f0f9ff; /* cyan-50 */
+            flex-shrink: 0;
+            font-weight: 600;
+        }
+        .event-highlight {
+            background-color: #164e63; /* cyan-900 */
+            border-left: 4px solid #06b6d4; /* cyan-500 */
+        }
+        .location-icon {
+            width: 1.25rem;
+            height: 1.25rem;
+            margin-right: 0.5rem;
+            stroke-width: 2;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Sección Héroe -->
+    <main>
+        <section class="hero-bg relative min-h-screen flex items-center justify-center text-center overflow-hidden px-4 py-24">
+            <div class="relative z-10">
+                <span class="inline-block bg-cyan-900/50 text-cyan-300 text-sm font-semibold px-4 py-1 rounded-full border border-cyan-700">
+                    23 y 24 de Octubre, 2025
+                </span>
+                
+                <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold text-white mt-6 mb-4 text-glow">
+                    III Seminario de Bioinformática, Biología Computacional y Modelado y Simulación de Sistemas Naturales y la I Jornada "Bioinformático por un Día"
+                </h2>
+                
+                <p class="text-lg text-gray-300 mb-10">
+                    <svg class="location-icon inline-block" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                    Auditorio Sede Crisanto Luque e Instituto Tecnológico Industrial (ITI)
+                </p>
+
+            </div>
+            <!-- Efecto de fondo sutil -->
+            <div class="absolute inset-0 bg-grid-pattern opacity-10"></div>
+        </section>
+
+        <!-- Sección de Agenda -->
+        <section id="agenda" class="py-20 md:py-32 bg-slate-950">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl md:text-5xl font-bold text-center mb-12">
+                    Agenda del Evento
+                </h2>
+
+                <!-- Contenedor de Pestañas -->
+                <div class="bg-slate-800/50 backdrop-blur-sm rounded-xl p-6 md:p-8 shadow-2xl border border-slate-700">
+                    <!-- Contenido Pestaña 1: Día 1 -->
+                    <div class="mb-12">
+                        <h3 class="text-2xl font-bold text-cyan-300 mb-6">Jueves 23: Seminario & BioHack</h3>
+                        <ul class="space-y-6">
+                            <!-- Evento -->
+                            <li class="flex flex-col md:flex-row card-item rounded-lg overflow-hidden">
+                                <span class="time-badge px-4 py-3 md:py-0 md:px-6 flex items-center justify-center text-sm md:text-base">7:45 - 9:00</span>
+                                <div class="p-4 md:p-5">
+                                    <h4 class="font-bold text-lg text-white">Registro y Apertura del Evento</h4>
+                                    <p class="text-gray-300 text-sm">Palabras del Decano de la FCMN, Embajador de Colombia en Panamá, Director de PhyloGenomicsUD (Prof. Freddy Rodríguez Saza), Presidente RSG – Colombia y Organizadores.</p>
+                                </div>
+                            </li>
+                            <!-- Evento -->
+                            <li class="flex flex-col md:flex-row card-item rounded-lg overflow-hidden">
+                                <span class="time-badge px-4 py-3 md:py-0 md:px-6 flex items-center justify-center text-sm md:text-base">9:00 - 9:20</span>
+                                <div class="p-4 md:p-5">
+                                    <h4 class="font-bold text-lg text-white">Desde la Secuencia al Sistema: Contrastes en Bioinformática Aplicada a la Salud</h4>
+                                    <p class="text-gray-300 text-sm">Narmer Galeano, PhD(c). Universidad Tecnológica de Pereira. UTP.</p>
+                                </div>
+                            </li>
+                            <!-- Evento -->
+                            <li class="flex flex-col md:flex-row card-item rounded-lg overflow-hidden">
+                                <span class="time-badge px-4 py-3 md:py-0 md:px-6 flex items-center justify-center text-sm md:text-base">9:30 - 9:50</span>
+                                <div class="p-4 md:p-5">
+                                    <h4 class="font-bold text-lg text-white">La analítica de datos como criterio para la toma de decisiones en bioinformática</h4>
+                                    <p class="text-gray-300 text-sm">Michael Guerrero, MSc.(c). U.Central. PhyloGenomics UD. Grupo MATTOPO</p>
+                                </div>
+                            </li>
+                            <!-- Evento -->
+                            <li class="flex flex-col md:flex-row card-item rounded-lg overflow-hidden">
+                                <span class="time-badge px-4 py-3 md:py-0 md:px-6 flex items-center justify-center text-sm md:text-base">10:00 - 10:20</span>
+                                <div class="p-4 md:p-5">
+                                    <h4 class="font-bold text-lg text-white">Antimicrobianos a la carta para microbios multiresistente</h4>
+                                    <p class="text-gray-300 text-sm">Dr. Juan Manuel Anzola. Profesor asociado U. Central. Investigador Asociado Corporación CorpoGen.</p>
+                                </div>
+                            </li>
+                            <!-- Evento -->
+                            <li class="flex flex-col md:flex-row card-item rounded-lg overflow-hidden">
+                                <span class="time-badge px-4 py-3 md:py-0 md:px-6 flex items-center justify-center text-sm md:text-base">10:30 - 10:40</span>
+                                <div class="p-4 md:p-5">
+                                    <h4 class="font-bold text-lg text-white">Break</h4>
+                                </div>
+                            </li>
+                            <!-- Evento -->
+                            <li class="flex flex-col md:flex-row card-item rounded-lg overflow-hidden">
+                                <span class="time-badge px-4 py-3 md:py-0 md:px-6 flex items-center justify-center text-sm md:text-base">10:40 - 11:00</span>
+                                <div class="p-4 md:p-5">
+                                    <h4 class="font-bold text-lg text-white">Efecto de la aplicación de bacterias PGPR nativas sobre la estructura de las poblaciones procariotas</h4>
+                                    <p class="text-gray-300 text-sm">Dr. Johan Stiven Alcántara. Corporación Universitaria Minuto de Dios.</p>
+                                </div>
+                            </li>
+                            <!-- Evento -->
+                            <li class="flex flex-col md:flex-row card-item rounded-lg overflow-hidden">
+                                <span class="time-badge px-4 py-3 md:py-0 md:px-6 flex items-center justify-center text-sm md:text-base">11:10 - 11:30</span>
+                                <div class="p-4 md:p-5">
+                                    <h4 class="font-bold text-lg text-white">Sobre Modelos 3D y Digitalización en Biología</h4>
+                                    <p class="text-gray-300 text-sm">RAE Rodríguez. Semillero de Investigación PhyloGenomicsUD. UD.</p>
+                                </div>
+                            </li>
+                            <!-- Evento -->
+                            <li class="flex flex-col md:flex-row card-item rounded-lg overflow-hidden">
+                                <span class="time-badge px-4 py-3 md:py-0 md:px-6 flex items-center justify-center text-sm md:text-base">11:40 - 12:00</span>
+                                <div class="p-4 md:p-5">
+                                    <h4 class="font-bold text-lg text-white">La Inteligencia Artificial frente al reto ambiental: una aproximación desde la Bioética Global</h4>
+                                    <p class="text-gray-300 text-sm">Angela María Wilches, PhD. Programa Académico de Biología. UD.</p>
+                                </div>
+                            </li>
+                            <!-- Evento Destacado -->
+                            <li class="event-highlight p-5 rounded-lg">
+                                <span class="font-bold text-cyan-300 text-sm">TARDE | AULA 1010</span>
+                                <h4 class="font-bold text-xl text-white mt-1">BioHack: "Retando los Códigos de la Vida"</h4>
+                                <p class="text-gray-300 mt-1">2:00 pm - 4:00 pm | Descubre cómo los algoritmos y la biología descifran los secretos de la naturaleza.</p>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Contenido Pestaña 2: Día 2 -->
+                    <div>
+                        <h3 class="text-2xl font-bold text-cyan-300 mb-6">Viernes 24: Charlas & Taller Práctico</h3>
+                        <ul class="space-y-6">
+                            <!-- Evento -->
+                            <li class="flex flex-col md:flex-row card-item rounded-lg overflow-hidden">
+                                <span class="time-badge px-4 py-3 md:py-0 md:px-6 flex items-center justify-center text-sm md:text-base">8:00 - 8:20</span>
+                                <div class="p-4 md:p-5">
+                                    <h4 class="font-bold text-lg text-white">Más allá del ADN: integrando big data, IA y bioinformática para entender la evolución y salud humanas</h4>
+                                    <p class="text-gray-300 text-sm">Carlos Sarabia, PhD. Instituto de Biología Evolutiva – CSIC. U. Pompeu Fabra Barcelona, España.</p>
+                                </div>
+                            </li>
+                            <!-- Evento -->
+                            <li class="flex flex-col md:flex-row card-item rounded-lg overflow-hidden">
+                                <span class="time-badge px-4 py-3 md:py-0 md:px-6 flex items-center justify-center text-sm md:text-base">8:30 - 8:50</span>
+                                <div class="p-4 md:p-5">
+                                    <h4 class="font-bold text-lg text-white">Infraestructura de Cómputo de Alto Desempeño al Servicio de la Investigación Multidisciplinaria</h4>
+                                    <p class="text-gray-300 text-sm">Richard, PhD. Facultad de Ingeniería. UD.</p>
+                                </div>
+                            </li>
+                            <!-- Evento -->
+                            <li class="flex flex-col md:flex-row card-item rounded-lg overflow-hidden">
+                                <span class="time-badge px-4 py-3 md:py-0 md:px-6 flex items-center justify-center text-sm md:text-base">9:00 - 9:20</span>
+                                <div class="p-4 md:p-5">
+                                    <h4 class="font-bold text-lg text-white">Diseño de vectores poliméricos para la entrega de ADN</h4>
+                                    <p class="text-gray-300 text-sm">Ivonne Lorena Díaz Ariza, PhD. Programa Académico de Química. UD.</p>
+                                </div>
+                            </li>
+                            <!-- Evento -->
+                            <li class="flex flex-col md:flex-row card-item rounded-lg overflow-hidden">
+                                <span class="time-badge px-4 py-3 md:py-0 md:px-6 flex items-center justify-center text-sm md:text-base">9:30 - 9:50</span>
+                                <div class="p-4 md:p-5">
+                                    <h4 class="font-bold text-lg text-white">Hidróxidos de doble capa en el diseño de catalizadores para la degradación de amoxicilina</h4>
+                                    <p class="text-gray-300 text-sm">Juan Carlos Cortes García, PhD. Programa Académico de Química. UD.</p>
+                                </div>
+                            </li>
+                            <!-- Evento -->
+                            <li class="flex flex-col md:flex-row card-item rounded-lg overflow-hidden">
+                                <span class="time-badge px-4 py-3 md:py-0 md:px-6 flex items-center justify-center text-sm md:text-base">10:00 - 10:10</span>
+                                <div class="p-4 md:p-5">
+                                    <h4 class="font-bold text-lg text-white">Break</h4>
+                                </div>
+                            </li>
+                            <!-- Evento -->
+                            <li class="flex flex-col md:flex-row card-item rounded-lg overflow-hidden">
+                                <span class="time-badge px-4 py-3 md:py-0 md:px-6 flex items-center justify-center text-sm md:text-base">10:10 - 10:30</span>
+                                <div class="p-4 md:p-5">
+                                    <h4 class="font-bold text-lg text-white">Modelado y Simulación de Sistemas: De Ecuaciones Diferenciales a Optimización Computacional</h4>
+                                    <p class="text-gray-300 text-sm">Carlos Andrés Gómez Vasco, PhD. Programa Académico de Física. UD.</p>
+                                </div>
+                            </li>
+                            <!-- Evento -->
+                            <li class="flex flex-col md:flex-row card-item rounded-lg overflow-hidden">
+                                <span class="time-badge px-4 py-3 md:py-0 md:px-6 flex items-center justify-center text-sm md:text-base">10:30 - 10:40</span>
+                                <div class="p-4 md:p-5">
+                                    <h4 class="font-bold text-lg text-white">Síntesis, caracterización experimental y computacional de complejos Pd y Ag</h4>
+                                    <p class="text-gray-300 text-sm">Dr. Diego Fernando Chaparro. Programa Académico de Química. UD.</p>
+                                </div>
+                            </li>
+                            <!-- Evento -->
+                            <li class="flex flex-col md:flex-row card-item rounded-lg overflow-hidden">
+                                <span class="time-badge px-4 py-3 md:py-0 md:px-6 flex items-center justify-center text-sm md:text-base">10:50 - 11:10</span>
+                                <div class="p-4 md:p-5">
+                                    <h4 class="font-bold text-lg text-white">Redes ConvLSTM para la predicción de imágenes de patrones puntuales</h4>
+                                    <p class="text-gray-300 text-sm">Wilson Gordillo, PhD. Grupo de Investigación MATTOPO. UD.</p>
+                                </div>
+                            </li>
+                            <!-- Evento -->
+                            <li class="flex flex-col md:flex-row card-item rounded-lg overflow-hidden">
+                                <span class="time-badge px-4 py-3 md:py-0 md:px-6 flex items-center justify-center text-sm md:text-base">11:10 - 11:30</span>
+                                <div class="p-4 md:p-5">
+                                    <h4 class="font-bold text-lg text-white">Revelando la diversidad genética: Construcción y análisis del pangenoma de Moniliophthora roreri</h4>
+                                    <p class="text-gray-300 text-sm">Isabella Gallego Rendón, Msc. U. de Heidelberg, Alemania.</p>
+                                </div>
+                            </li>
+                             <!-- Evento -->
+                            <li class="flex flex-col md:flex-row card-item rounded-lg overflow-hidden">
+                                <span class="time-badge px-4 py-3 md:py-0 md:px-6 flex items-center justify-center text-sm md:text-base">11:40 - 12:00</span>
+                                <div class="p-4 md:p-5">
+                                    <h4 class="font-bold text-lg text-white">Transcestralidades tecnocientíficas: aportes y presencias trans en la informática</h4>
+                                    <p class="text-gray-300 text-sm">Aurelia Ayala Usma, PhD(c). U. de Heidelberg, Alemania.</p>
+                                </div>
+                            </li>
+                            <!-- Evento -->
+                            <li class="flex flex-col md:flex-row card-item rounded-lg overflow-hidden">
+                                <span class="time-badge px-4 py-3 md:py-0 md:px-6 flex items-center justify-center text-sm md:text-base">12:10 - 12:30</span>
+                                <div class="p-4 md:p-5">
+                                    <h4 class="font-bold text-lg text-white">Computación cuántica y su impacto en bioinformática y Biología Computacional</h4>
+                                    <p class="text-gray-300 text-sm">Edgar González, PhD. Miembro de Número ACCEFYN. Docente U. Javeriana.</p>
+                                </div>
+                            </li>
+                            <!-- Evento -->
+                            <li class="flex flex-col md:flex-row card-item rounded-lg overflow-hidden">
+                                <span class="time-badge px-4 py-3 md:py-0 md:px-6 flex items-center justify-center text-sm md:text-base">12:40 - 1:00</span>
+                                <div class="p-4 md:p-5">
+                                    <h4 class="font-bold text-lg text-white">Palabras de cierre: ¿Hacia dónde va la Facultad en temas de computación?</h4>
+                                    <p class="text-gray-300 text-sm">Favio López Botia, MsC. Programa Académico de Biologia. UD.</p>
+                                </div>
+                            </li>
+                            <!-- Evento -->
+                            <li class="flex flex-col md:flex-row card-item rounded-lg overflow-hidden">
+                                <span class="time-badge px-4 py-3 md:py-0 md:px-6 flex items-center justify-center text-sm md:text-base">1:00 PM</span>
+                                <div class="p-4 md:p-5">
+                                    <h4 class="font-bold text-lg text-white">Premiación BioHack y cierre del evento</h4>
+                                </div>
+                            </li>
+                            <!-- Evento Destacado -->
+                            <li class="event-highlight p-5 rounded-lg">
+                                <span class="font-bold text-cyan-300 text-sm">TODO EL DÍA | INST. TÉCNICO INDUSTRIAL</span>
+                                <h4 class="font-bold text-xl text-white mt-1">"Hackea la Vida: Sé Bioinformático por un Día"</h4>
+                                <p class="text-gray-300 mt-1">10:00 am - 6:00 pm | Taller práctico en el Instituto Tecnológico Industrial (ITI).</p>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 border-t border-slate-700 py-8">
+        <div class="container mx-auto px-6 text-center text-gray-400 text-sm">
+            <p>Evento Realizado por: Programa Académico de Química, Programa Académico de Biología, Grupo MATTOPO y Semillero PhyloGenomics de la Facultad de Ciencias Matemáticas y Naturales.</p>
+            <p class="mt-2">Universidad Distrital Francisco José de Caldas 2025</p>
+        </div>
+    </footer>
+    
+</body>
+</html>
+
+
